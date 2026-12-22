@@ -2,7 +2,7 @@
 // https://github.com/withastro/starlight/blob/main/docs/src/components/languages-list.astro
 
 import { Code } from "@astrojs/starlight/components";
-import { getEntry } from "astro:content";
+import { getCollection } from "astro:content";
 
 interface Props {
   label: string;
@@ -14,10 +14,12 @@ const { Translations } = await translations;
 
 // The current page's slug.
 const slug = Astro.url.pathname.replace(/^\//, "").replace(/\/$/, "");
-// The docs entry for the current page, or `undefined` if the page is using fallback content.
-const entry = await getEntry("docs", slug);
+const docEntries = await getCollection("docs");
+// Whether the current page is translated, or `false` if it is using fallback content.
+const isTranslated = docEntries.some((entry) => entry.id === slug);
 // The BCP-47 tag for the current page.
-const pageLang = entry && Astro.currentLocale ? Astro.currentLocale : "en";
+const pageLang =
+  isTranslated && Astro.currentLocale ? Astro.currentLocale : "en";
 // The BCP-47 tags for all supported languages in Starlight.
 const supportedLangs = Object.keys(Translations);
 // An i18n helper that returns the language name for a given BCP-47 tag configured for the current page's language.

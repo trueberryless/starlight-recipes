@@ -3,29 +3,29 @@ import { beforeEach, describe, expect, test, vi } from "vitest";
 import { recipesSchema } from "../../../schema";
 import { fetchYouTubeVideoMetadata } from "../../../libs/video";
 
-const mockGetBasicInfo = vi.hoisted(() => vi.fn());
+const mockGetInfo = vi.hoisted(() => vi.fn());
 
 vi.mock("@distube/ytdl-core", () => ({
-  default: {
-    getBasicInfo: mockGetBasicInfo,
+  Ytdl: class {
+    getInfo = mockGetInfo;
   },
 }));
 
 beforeEach(() => {
-  mockGetBasicInfo.mockReset();
+  mockGetInfo.mockReset();
 });
 
 describe("fetchYouTubeVideoMetadata", () => {
   test("returns mapped metadata when the video is found", async () => {
-    mockGetBasicInfo.mockResolvedValue({
+    mockGetInfo.mockResolvedValue({
       videoDetails: {
-        videoId: "abc123",
+        id: "abc123",
         title: "Test Video",
         description: "Video description",
         publishDate: "2024-01-01T00:00:00.000Z",
         thumbnails: [{ url: "https://example.com/thumb.jpg" }],
-        lengthSeconds: "120",
-        viewCount: "42",
+        lengthSeconds: 120,
+        viewCount: 42,
       },
     });
 
@@ -49,7 +49,7 @@ describe("fetchYouTubeVideoMetadata", () => {
       .spyOn(console, "error")
       .mockImplementation(() => {});
 
-    mockGetBasicInfo.mockRejectedValue(error);
+    mockGetInfo.mockRejectedValue(error);
 
     const result = await fetchYouTubeVideoMetadata(
       "https://youtube.com/watch?v=missing"
@@ -66,7 +66,7 @@ describe("fetchYouTubeVideoMetadata", () => {
       .spyOn(console, "error")
       .mockImplementation(() => {});
 
-    mockGetBasicInfo.mockResolvedValue(null);
+    mockGetInfo.mockResolvedValue(null);
 
     const result = await fetchYouTubeVideoMetadata(
       "https://youtube.com/watch?v=notfound"

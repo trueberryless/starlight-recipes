@@ -1,4 +1,4 @@
-import ytdl from "@distube/ytdl-core";
+import { Ytdl } from "@distube/ytdl-core";
 import matter from "gray-matter";
 import { readFile, readdir, stat, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -10,48 +10,39 @@ import {
 import type { Locale } from "./i18n";
 import { secondsToIsoDuration } from "./time";
 
+const ytdl = new Ytdl();
+
 export async function fetchYouTubeVideoMetadata(
   url: string
 ): Promise<StarlightRecipesVideoProcessed | undefined> {
   try {
-    const info = await ytdl.getBasicInfo(url);
+    const info = await ytdl.getInfo(url);
     const details = info?.videoDetails;
 
-    if (!details?.videoId) {
+    if (!details?.id) {
       throw new Error(`Missing video details for URL: ${url}`);
     }
 
-    const thumbnails = Array.isArray(details.thumbnails)
-      ? [...details.thumbnails]
-      : [];
-
-    thumbnails.sort((a, b) => (b.width ?? 0) - (a.width ?? 0));
-
-    const thumbnailUrl = thumbnails
-      .filter((t) => typeof t.url === "string")
+    const thumbnailUrl = details.thumbnails
+      .toSorted((a, b) => (b.width ?? 0) - (a.width ?? 0))
       .slice(0, 3)
-      .map((t) => t.url as string);
+      .map(({ url }) => url);
 
     if (thumbnailUrl.length === 0) {
       throw new Error(`No thumbnails for YouTube URL: ${url}`);
     }
 
-    const durationInSeconds =
-      Number.parseInt(details.lengthSeconds ?? "0", 10) || 0;
-
     const processed: StarlightRecipesVideoProcessed = {
       url,
-      name: details.title ?? "Untitled video",
+      name: details.title || "Untitled video",
       thumbnailUrl,
       uploadDate: details.publishDate ?? new Date().toISOString(),
-      description: details.description ?? undefined,
-      duration: durationInSeconds
-        ? secondsToIsoDuration(durationInSeconds)
+      description: details.description,
+      duration: details.lengthSeconds
+        ? secondsToIsoDuration(details.lengthSeconds)
         : undefined,
-      embedUrl: `https://www.youtube.com/embed/${details.videoId}`,
-      userInteractionCount: details.viewCount
-        ? Number.parseInt(details.viewCount, 10) || undefined
-        : undefined,
+      embedUrl: `https://www.youtube.com/embed/${details.id}`,
+      userInteractionCount: details.viewCount || undefined,
     };
 
     videoMetadataSchema.parse(processed);

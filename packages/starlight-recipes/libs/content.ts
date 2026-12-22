@@ -1,5 +1,5 @@
 import type { GetStaticPathsResult } from "astro";
-import { getCollection, getEntry } from "astro:content";
+import { getCollection } from "astro:content";
 import config from "virtual:starlight-recipes/config";
 import context from "virtual:starlight-recipes/context";
 
@@ -117,6 +117,7 @@ export async function getRecipeEntries(
   }
 
   const docEntries = await getCollection("docs");
+  const docEntriesById = new Map(docEntries.map((entry) => [entry.id, entry]));
   const recipeEntries: StarlightEntry[] = [];
 
   const contentRelativePath = `${context.srcDir.replace(context.rootDir, "")}content/docs/`;
@@ -140,26 +141,17 @@ export async function getRecipeEntries(
         continue;
       }
 
-      const warn = console.warn;
-      console.warn = () => {};
-
-      try {
-        const localizedEntry = await getEntry(
-          "docs",
-          getPathWithLocale(entry.id, locale)
-        );
-        if (!localizedEntry) throw new Error("Unavailable localized entry.");
-        if (
+      const localizedEntry = docEntriesById.get(
+        getPathWithLocale(entry.id, locale)
+      );
+      const isLocalizedEntryAvailable =
+        localizedEntry &&
+        !(
           import.meta.env.MODE === "production" &&
           localizedEntry.data.draft === true
-        )
-          throw new Error("Draft localized entry.");
-        recipeEntries.push(localizedEntry);
-      } catch {
-        recipeEntries.push(entry);
-      } finally {
-        console.warn = warn;
-      }
+        );
+
+      recipeEntries.push(isLocalizedEntryAvailable ? localizedEntry : entry);
     }
   }
 
