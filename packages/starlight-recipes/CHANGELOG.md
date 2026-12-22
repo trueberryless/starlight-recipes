@@ -1,5 +1,15 @@
 # starlight-recipes
 
+## 0.4.2
+
+### Patch Changes
+
+- [#64](https://github.com/trueberryless/starlight-recipes/pull/64) [`487cf74`](https://github.com/trueberryless/starlight-recipes/commit/487cf7498a1263d4765bdb0c2864c4d4a63b1224) Thanks [@trueberryless](https://github.com/trueberryless)! - Fixes unnecessary `Entry docs → <id> was not found.` warnings for recipes without a translation.
+
+- [#64](https://github.com/trueberryless/starlight-recipes/pull/64) [`487cf74`](https://github.com/trueberryless/starlight-recipes/commit/487cf7498a1263d4765bdb0c2864c4d4a63b1224) Thanks [@trueberryless](https://github.com/trueberryless)! - Updates `@distube/ytdl-core` to v5 to remove the deprecation warning shown when installing the plugin.
+  
+  The supported Node.js versions are now `^22.22.2 || ^24.15.0 || >=26.0.0`, as required by `@distube/ytdl-core`.
+
 ## 0.4.1
 
 ### Patch Changes
