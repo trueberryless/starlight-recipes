@@ -505,7 +505,11 @@ const instructionsTitle = Astro.locals.t(
         this.resetFromDone();
         return;
       }
-      this.isRunning ? this.pause() : this.start();
+      if (this.isRunning) {
+        this.pause();
+      } else {
+        this.start();
+      }
       this.saveState();
     }
 
