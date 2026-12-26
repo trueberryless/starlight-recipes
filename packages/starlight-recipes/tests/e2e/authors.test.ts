@@ -9,4 +9,3 @@ test("should create the author page", async ({ authorsPage }) => {
     authorsPage.content.getByRole("heading", { level: 1 })
   ).toContainText("Felix Schneider");
 });
-

@@ -124,7 +124,9 @@ export async function normalizeVideoInFile(filePath: string): Promise<void> {
   const parsed = matter(raw);
 
   const current = parsed.data.video as
-    string | StarlightRecipesVideoProcessed | undefined;
+    | string
+    | StarlightRecipesVideoProcessed
+    | undefined;
 
   if (!current) {
     return;

@@ -1,0 +1,24 @@
+{
+  "commit": "1641f9c3b72211780774ea4f77499bde17c4e528",
+  "files": {
+    ".changeset/config.json": "sha256-5PelkuT5FPKRGX++jGJ1Z7j5NJcALqan+eRbmQsQDu0=",
+    ".changeset/README.md": "sha256-vzPHnX4Ed9ytDguYyNNk22/beU1i72i2FT1h6GizvfA=",
+    ".github/labeler.yaml": "sha256-LfdhGvq9Ep5jXLNf+QoOgw1ixSgeBEwapqaN/CwIK/o=",
+    ".github/renovate.json": "sha256-ft72RB3+w4SAOGPR4Oup/9VigZBwTgzw2SaC17IwIHs=",
+    ".github/workflows/ci.yaml": "sha256-Fa2CSZ7b55bvXEPovxnnyqw785RKx0LzAys8GKpbS30=",
+    ".github/workflows/format.yaml": "sha256-HtCg/K0HEw2GHDD6hf0HtlTpelyL2XCGcQfO/fJiWto=",
+    ".github/workflows/labeler.yaml": "sha256-gJvvj/l73w6LAbpa/c0mpeMdVxILapPk0MRzJizF9Io=",
+    ".github/workflows/publish.yaml": "sha256-9nPPrciG+MwLVQUAu6MDLMVfhehZ2h1+ABMqVrBX3ss=",
+    ".github/workflows/welcome-bot.yaml": "sha256-Bj68JbSdhzuKEYzG9t3kHcEGHj2KMPvRIavm+NpOVts=",
+    ".gitignore": "sha256-B0lSwCo4pZ4DXYaq3vIW8edShGNlZzhi3RY9rrc9yL4=",
+    ".node-version": "sha256-xK3i5mBp6Z+68HP9ed8s4kMC5fWWVCO89e0E4QIvkdQ=",
+    ".oxfmtrc.json": "sha256-H6XurqcwPQ8800NgssjxtuKNmiYIHbABPKebstyTGh8=",
+    ".oxlintrc.json": "sha256-slxBlsFxhRodl14ISWk4YPyRI7RCfTHmwF8CrluhYU8=",
+    "docs/package.json": "sha256-rgOPwgEt9pzjx1NOm3VUYjFErxzBwYq/qp3stheWat8=",
+    "LICENSE": "sha256-0NdGJKG3ZrNyRaAQ63O5pbaAr5kmE4dw0CzZpgLcJbg=",
+    "package.json": "sha256-COdckp+QJ4t1bI/SzlhG2you/K8ZtfU4JMuCd6luKFo=",
+    "packages/starlight-recipes/package.json": "sha256-UkPLKl//z9eOTi3oyFgroNRVycm0l2XkQphbCE+iNvY=",
+    "packages/starlight-recipes/README.md": "sha256-eRLUPSaAdMZYT9YCHu0re+t7eXd/cHOKqrSzeMFRY78=",
+    "pnpm-workspace.yaml": "sha256-a5pBzgFrtoMPowL9pYJ37cfhg+zJPEK2fxK2Id8c3y8="
+  }
+}

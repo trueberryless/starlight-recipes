@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
-import { recipesSchema } from "../../../schema";
 import { fetchYouTubeVideoMetadata } from "../../../libs/video";
+import { recipesSchema } from "../../../schema";
 
 const mockGetInfo = vi.hoisted(() => vi.fn());
 
@@ -74,7 +74,9 @@ describe("fetchYouTubeVideoMetadata", () => {
 
     expect(result).toBeUndefined();
     expect(consoleError).toHaveBeenCalledWith(
-      expect.stringContaining("Missing video details for URL: https://youtube.com/watch?v=notfound")
+      expect.stringContaining(
+        "Missing video details for URL: https://youtube.com/watch?v=notfound"
+      )
     );
 
     consoleError.mockRestore();

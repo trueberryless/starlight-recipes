@@ -14,7 +14,7 @@ describe("rating frontmatter schema", () => {
           value: 1,
           count: 1,
         },
-      }).rating,
+      }).rating
     ).toEqual({ value: 1, count: 1 });
 
     expect(
@@ -23,7 +23,7 @@ describe("rating frontmatter schema", () => {
           value: 5,
           count: 999,
         },
-      }).rating,
+      }).rating
     ).toEqual({ value: 5, count: 999 });
   });
 
@@ -56,7 +56,7 @@ describe("rating frontmatter schema", () => {
           value: 5.1,
           count: 12,
         },
-      }),
+      })
     ).toThrow();
   });
 
@@ -71,7 +71,7 @@ describe("rating frontmatter schema", () => {
           value: 4.67,
           count: 12,
         },
-      }),
+      })
     ).toThrow("Rating value must use at most one decimal place.");
   });
 
@@ -85,7 +85,7 @@ describe("rating frontmatter schema", () => {
         rating: {
           value: 4.5,
         },
-      }),
+      })
     ).toThrow("If rating.value is set, rating.count must also be set.");
   });
 
@@ -99,7 +99,7 @@ describe("rating frontmatter schema", () => {
         rating: {
           count: 12,
         },
-      }),
+      })
     ).toThrow("If rating.count is set, rating.value must also be set.");
   });
 
@@ -111,8 +111,10 @@ describe("rating frontmatter schema", () => {
     expect(() =>
       schema.parse({
         rating: {},
-      }),
-    ).toThrow("When rating is defined, both rating.value and rating.count must be set.");
+      })
+    ).toThrow(
+      "When rating is defined, both rating.value and rating.count must be set."
+    );
   });
 
   test("rejects invalid rating.count values", () => {
@@ -126,7 +128,7 @@ describe("rating frontmatter schema", () => {
           value: 4.5,
           count: -1,
         },
-      }),
+      })
     ).toThrow();
 
     expect(() =>
@@ -135,7 +137,7 @@ describe("rating frontmatter schema", () => {
           value: 4.5,
           count: 1.2,
         },
-      }),
+      })
     ).toThrow();
   });
 });

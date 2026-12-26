@@ -413,7 +413,8 @@ export type StarlightRecipesVideoProcessed = z.infer<
 export type StarlightRecipesRating = z.infer<typeof ratingSchema>;
 
 export type StarlightRecipesVideoFrontmatter =
-  StarlightRecipesVideoProcessed | undefined;
+  | StarlightRecipesVideoProcessed
+  | undefined;
 
 export type StarlightRecipesFrontmatter = Omit<
   RawFrontmatterSchema,

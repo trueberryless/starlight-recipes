@@ -39,7 +39,9 @@ test("should display pagination links", async ({ recipesPage }) => {
   await expect(recipesPage.nextLink).not.toBeVisible();
 });
 
-test("should add an all recipes link to the sidebar", async ({ recipesPage }) => {
+test("should add an all recipes link to the sidebar", async ({
+  recipesPage,
+}) => {
   await recipesPage.goto();
 
   const link = recipesPage.sidebar.getByRole("link", { name: "All recipes" });
@@ -47,4 +49,3 @@ test("should add an all recipes link to the sidebar", async ({ recipesPage }) =>
   await expect(link).toBeVisible();
   await expect(link).toHaveAttribute("href", "/recipes/");
 });
-
