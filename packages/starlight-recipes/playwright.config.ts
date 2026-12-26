@@ -17,7 +17,7 @@ export default defineConfig({
   },
   webServer: [
     {
-      command: "pnpm run build && pnpm run preview --ignore-lock",
+      command: "astro build && astro preview --ignore-lock",
       cwd: "../../docs",
       reuseExistingServer: !process.env["CI"],
       url: "http://localhost:4321",
