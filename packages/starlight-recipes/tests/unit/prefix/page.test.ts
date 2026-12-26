@@ -1,6 +1,6 @@
-import { describe, expect, test, vi } from 'vitest'
+import { describe, expect, test, vi } from "vitest";
 
-import { getRelativeRecipeUrl } from '../../../libs/page'
+import { getRelativeRecipeUrl } from "../../../libs/page";
 
 vi.mock("virtual:starlight-recipes/config", () => ({
   default: {
@@ -20,14 +20,18 @@ vi.mock("virtual:starlight-recipes/context", () => ({
   },
 }));
 
-describe('getRelativeRecipeUrl', () => {
-  test('returns the recipes root path', () => {
-    expect(getRelativeRecipeUrl('/', undefined)).toBe('/cookbook/')
-    expect(getRelativeRecipeUrl('/', 'de')).toBe('/de/cookbook/')
-  })
+describe("getRelativeRecipeUrl", () => {
+  test("returns the recipes root path", () => {
+    expect(getRelativeRecipeUrl("/", undefined)).toBe("/cookbook/");
+    expect(getRelativeRecipeUrl("/", "de")).toBe("/de/cookbook/");
+  });
 
-  test('returns a recipe path', () => {
-    expect(getRelativeRecipeUrl('/recipe-1', undefined)).toBe('/cookbook/recipe-1/')
-    expect(getRelativeRecipeUrl('/recipe-1', 'de')).toBe('/de/cookbook/recipe-1/')
-  })
-})
+  test("returns a recipe path", () => {
+    expect(getRelativeRecipeUrl("/recipe-1", undefined)).toBe(
+      "/cookbook/recipe-1/"
+    );
+    expect(getRelativeRecipeUrl("/recipe-1", "de")).toBe(
+      "/de/cookbook/recipe-1/"
+    );
+  });
+});

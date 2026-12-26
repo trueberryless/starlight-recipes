@@ -10,7 +10,9 @@ test("should create localized recipe list pages", async ({ recipesPage }) => {
   expect(response?.ok()).toBe(true);
 });
 
-test("should localize the sidebar all recipes link", async ({ recipesPage }) => {
+test("should localize the sidebar all recipes link", async ({
+  recipesPage,
+}) => {
   await recipesPage.goto(undefined, "de");
 
   const link = recipesPage.sidebar.getByRole("link", { name: "Alle Rezepte" });
@@ -18,4 +20,3 @@ test("should localize the sidebar all recipes link", async ({ recipesPage }) => 
   await expect(link).toBeVisible();
   await expect(link).toHaveAttribute("href", "/de/recipes/");
 });
-

@@ -160,13 +160,18 @@ describe("getRecipeHead - instruction step images", () => {
   let getImage: any;
 
   beforeEach(async () => {
-    getRecipeEntry = vi.mocked((await import("../../../libs/content")).getRecipeEntry);
+    getRecipeEntry = vi.mocked(
+      (await import("../../../libs/content")).getRecipeEntry
+    );
     getImage = vi.mocked((await import("astro:assets")).getImage);
   });
 
   test("uses absolute URL for local ImageMetadata-like step image", async () => {
     getImage.mockImplementation(async (options: any) => {
-      if (typeof options?.src === "object" && options.src?.src?.includes("/path/to/image.png")) {
+      if (
+        typeof options?.src === "object" &&
+        options.src?.src?.includes("/path/to/image.png")
+      ) {
         return { src: "/_astro/step-image.webp" } as any;
       }
 
@@ -198,7 +203,7 @@ describe("getRecipeHead - instruction step images", () => {
     const payload = JSON.parse(head.content ?? "{}");
 
     expect(payload.recipeInstructions[0].image).toBe(
-      "https://example.com/_astro/step-image.webp",
+      "https://example.com/_astro/step-image.webp"
     );
   });
 
@@ -222,12 +227,12 @@ describe("getRecipeHead - instruction step images", () => {
 
     const head = await getRecipeHead(
       "recipes/with-remote-step-image",
-      undefined,
+      undefined
     );
     const payload = JSON.parse(head.content ?? "{}");
 
     expect(payload.recipeInstructions[0].image).toBe(
-      "https://cdn.example.com/step.jpg",
+      "https://cdn.example.com/step.jpg"
     );
   });
 });
@@ -236,7 +241,9 @@ describe("getRecipeHead - video metadata from processed frontmatter", () => {
   let getRecipeEntry: any;
 
   beforeEach(async () => {
-    getRecipeEntry = vi.mocked((await import("../../../libs/content")).getRecipeEntry);
+    getRecipeEntry = vi.mocked(
+      (await import("../../../libs/content")).getRecipeEntry
+    );
   });
 
   test("maps processed video frontmatter to VideoObject", async () => {
@@ -305,7 +312,9 @@ describe("getRecipeHead - recipeYield mapping", () => {
   let getRecipeEntry: any;
 
   beforeEach(async () => {
-    getRecipeEntry = vi.mocked((await import("../../../libs/content")).getRecipeEntry);
+    getRecipeEntry = vi.mocked(
+      (await import("../../../libs/content")).getRecipeEntry
+    );
   });
 
   test("returns only servings when additional yields are missing", async () => {
@@ -364,7 +373,9 @@ describe("getRecipeHead - aggregateRating mapping", () => {
   let getRecipeEntry: any;
 
   beforeEach(async () => {
-    getRecipeEntry = vi.mocked((await import("../../../libs/content")).getRecipeEntry);
+    getRecipeEntry = vi.mocked(
+      (await import("../../../libs/content")).getRecipeEntry
+    );
   });
 
   test("maps frontmatter rating to AggregateRating", async () => {

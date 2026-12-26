@@ -20,9 +20,7 @@ describe("getAdditionalYields", () => {
   });
 
   test("skips empty additional yields", () => {
-    expect(
-      getAdditionalYields([{ amount: 24, unit: "cookies" }, {}])
-    ).toEqual([
+    expect(getAdditionalYields([{ amount: 24, unit: "cookies" }, {}])).toEqual([
       { amount: 24, label: "24 cookies", separator: "", unit: "cookies" },
     ]);
   });

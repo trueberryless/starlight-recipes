@@ -149,9 +149,9 @@ describe("route classification helpers", () => {
   });
 
   test("detects recipe category pages", () => {
-    expect(
-      isRecipeCategoryPage("recipes/category/dessert", "dessert")
-    ).toBe(true);
+    expect(isRecipeCategoryPage("recipes/category/dessert", "dessert")).toBe(
+      true
+    );
   });
 
   test("detects a specific recipe page", () => {

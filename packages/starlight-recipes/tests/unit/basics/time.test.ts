@@ -138,7 +138,9 @@ describe("formatNaturalTime", () => {
   });
 
   test("formats mixed hours and minutes", () => {
-    const t = vi.fn().mockReturnValue("1 hour 30 minutes") as unknown as Translate;
+    const t = vi
+      .fn()
+      .mockReturnValue("1 hour 30 minutes") as unknown as Translate;
 
     const result = formatNaturalTime(90, t);
 
