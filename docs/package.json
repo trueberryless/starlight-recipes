@@ -31,7 +31,7 @@
     "starlight-links-validator": "^0.27.2",
     "starlight-recipes": "workspace:*"
   },
-  "packageManager": "pnpm@11.28.0",
+  "packageManager": "pnpm@12.6.0",
   "engines": {
     "node": ">=22.12.0"
   }
