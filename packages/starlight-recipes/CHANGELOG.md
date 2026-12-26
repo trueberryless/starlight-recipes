@@ -1,5 +1,11 @@
 # starlight-recipes
 
+## 0.4.3
+
+### Patch Changes
+
+- [#67](https://github.com/trueberryless/starlight-recipes/pull/67) [`32880d5`](https://github.com/trueberryless/starlight-recipes/commit/32880d55d700c327168bfa2d40c89768b2982e22) Thanks [@trueberryless](https://github.com/trueberryless)! - Refactors the timer toggle of recipe instructions.
+
 ## 0.4.2
 
 ### Patch Changes
