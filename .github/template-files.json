@@ -1,5 +1,5 @@
 {
-  "commit": "1641f9c3b72211780774ea4f77499bde17c4e528",
+  "commit": "ad54d108801643cbc3d01770d6ebd27d702b5e77",
   "files": {
     ".changeset/config.json": "sha256-5PelkuT5FPKRGX++jGJ1Z7j5NJcALqan+eRbmQsQDu0=",
     ".changeset/README.md": "sha256-vzPHnX4Ed9ytDguYyNNk22/beU1i72i2FT1h6GizvfA=",
@@ -14,10 +14,11 @@
     ".node-version": "sha256-xK3i5mBp6Z+68HP9ed8s4kMC5fWWVCO89e0E4QIvkdQ=",
     ".oxfmtrc.json": "sha256-H6XurqcwPQ8800NgssjxtuKNmiYIHbABPKebstyTGh8=",
     ".oxlintrc.json": "sha256-slxBlsFxhRodl14ISWk4YPyRI7RCfTHmwF8CrluhYU8=",
+    "AGENTS.md": "sha256-xp3h6rVCiEwV+9D3tf11YXVFCkaXBl8E43MqtcKURTQ=",
     "docs/package.json": "sha256-rgOPwgEt9pzjx1NOm3VUYjFErxzBwYq/qp3stheWat8=",
     "LICENSE": "sha256-0NdGJKG3ZrNyRaAQ63O5pbaAr5kmE4dw0CzZpgLcJbg=",
     "package.json": "sha256-COdckp+QJ4t1bI/SzlhG2you/K8ZtfU4JMuCd6luKFo=",
-    "packages/starlight-recipes/package.json": "sha256-UkPLKl//z9eOTi3oyFgroNRVycm0l2XkQphbCE+iNvY=",
+    "packages/starlight-recipes/package.json": "sha256-3MtfgxKlA4DJSHFopIRYWdIs3DYD7sa++TLqKjnAJuw=",
     "packages/starlight-recipes/README.md": "sha256-eRLUPSaAdMZYT9YCHu0re+t7eXd/cHOKqrSzeMFRY78=",
     "pnpm-workspace.yaml": "sha256-a5pBzgFrtoMPowL9pYJ37cfhg+zJPEK2fxK2Id8c3y8="
   }
