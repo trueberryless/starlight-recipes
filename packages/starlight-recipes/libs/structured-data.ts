@@ -17,6 +17,7 @@ import type {
   StarlightRecipesVideoProcessed,
 } from "../schema";
 import { getAllAuthors, getEntryAuthors } from "./authors";
+import { getAllCategories } from "./categories";
 import { getRecipeEntries, getRecipeEntry } from "./content";
 import { getAllCuisines, resolveCuisine } from "./cuisines";
 import type { Locale } from "./i18n";
@@ -25,6 +26,7 @@ import {
   getRecipeUrl,
   isAnyRecipeRootPage,
   isRecipeAuthorPage,
+  isRecipeCategoryPage,
   isRecipeCuisinePage,
   isRecipeTagPage,
 } from "./page";
@@ -62,6 +64,7 @@ export async function getRecipesHead(
   const allTags = await getAllTags(locale);
   const allAuthors = await getAllAuthors(locale);
   const allCuisines = await getAllCuisines(locale);
+  const allCategories = await getAllCategories(locale);
 
   for (const [tagSlug, tagData] of allTags.entries()) {
     if (isRecipeTagPage(slug, tagSlug)) {
@@ -83,6 +86,14 @@ export async function getRecipesHead(
     if (isRecipeCuisinePage(slug, cuisineSlug)) {
       filteredEntries = cuisineData.entries;
       baseListName = `Recipes with cuisine ${cuisineData.label}`;
+      break;
+    }
+  }
+
+  for (const [categorySlug, categoryData] of allCategories.entries()) {
+    if (isRecipeCategoryPage(slug, categorySlug)) {
+      filteredEntries = categoryData.entries;
+      baseListName = `Recipes in category ${categoryData.label}`;
       break;
     }
   }
