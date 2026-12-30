@@ -367,10 +367,10 @@ export const recipeEntrySchema = ({ image }: SchemaContext) =>
      * Video information for this recipe.
      *
      * Authors can provide this as a simple YouTube URL in the frontmatter.
-     * On dev/build startup, the starlight-recipes plugin will automatically
-     * replace that URL with a processed object that follows the core
-     * properties of https://schema.org/VideoObject (flattened, including
-     * the original `url`).
+     * On dev/build startup, the starlight-recipes plugin fetches the video
+     * details and caches them in Astro's cache directory. At runtime, the URL
+     * is resolved to an object that follows the core properties of
+     * https://schema.org/VideoObject (flattened, including the original `url`).
      *
      * When present at runtime, `name`, `thumbnailUrl`, and `uploadDate` are
      * guaranteed by the plugin; other fields are optional but recommended

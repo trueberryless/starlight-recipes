@@ -35,6 +35,8 @@ vi.mock("virtual:starlight-recipes/context", () => ({
   default: mockContext,
 }));
 
+vi.mock("virtual:starlight-recipes/videos", () => ({ default: {} }));
+
 vi.mock("virtual:starlight-recipes/images", () => ({
   authors: {
     Alice: "/images/alice.png",

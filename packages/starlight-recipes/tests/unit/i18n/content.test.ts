@@ -27,6 +27,8 @@ vi.mock("virtual:starlight-recipes/context", () => ({
   },
 }));
 
+vi.mock("virtual:starlight-recipes/videos", () => ({ default: {} }));
+
 beforeEach(() => {
   vi.resetModules();
 });

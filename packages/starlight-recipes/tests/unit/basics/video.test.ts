@@ -1,6 +1,14 @@
-import { beforeEach, describe, expect, test, vi } from "vitest";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
-import { fetchYouTubeVideoMetadata } from "../../../libs/video";
+import {
+  fetchYouTubeVideoMetadata,
+  preprocessRecipeVideos,
+  readVideoCache,
+} from "../../../libs/video";
 import { recipesSchema } from "../../../schema";
 
 const mockGetInfo = vi.hoisted(() => vi.fn());
@@ -80,6 +88,48 @@ describe("fetchYouTubeVideoMetadata", () => {
     );
 
     consoleError.mockRestore();
+  });
+});
+
+describe("preprocessRecipeVideos", () => {
+  const url = "https://youtube.com/watch?v=abc123";
+  const raw = `---\nvideo: ${url}\n---\n`;
+  let root: string;
+
+  beforeEach(async () => {
+    root = await mkdtemp(join(tmpdir(), "starlight-recipes-"));
+    await mkdir(join(root, "src/content/docs/recipes"), { recursive: true });
+    await writeFile(join(root, "src/content/docs/recipes/a.md"), raw);
+    mockGetInfo.mockResolvedValue({
+      videoDetails: {
+        id: "abc123",
+        title: "Test Video",
+        thumbnails: [{ url: "https://example.com/thumb.jpg" }],
+      },
+    });
+  });
+
+  afterEach(async () => {
+    await rm(root, { recursive: true, force: true });
+  });
+
+  test("caches video details without changing recipe files", async () => {
+    const cacheDir = pathToFileURL(join(root, "cache/"));
+    const options = {
+      cacheDir,
+      srcDir: join(root, "src"),
+      prefix: "recipes",
+      locales: [undefined],
+    };
+
+    await preprocessRecipeVideos(options);
+    await preprocessRecipeVideos(options);
+
+    expect(
+      await readFile(join(root, "src/content/docs/recipes/a.md"), "utf-8")
+    ).toBe(raw);
+    expect(readVideoCache(cacheDir)[url]?.name).toBe("Test Video");
+    expect(mockGetInfo).toHaveBeenCalledOnce();
   });
 });
 

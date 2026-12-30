@@ -32,6 +32,7 @@ export function defineVitestConfig(
         },
         {
           base: context?.base ?? "",
+          cacheDir: new URL("node_modules/.astro/", rootDir),
           root: rootDir,
           site: context?.site,
           srcDir,
