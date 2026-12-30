@@ -49,3 +49,23 @@ test("should add an all recipes link to the sidebar", async ({
   await expect(link).toBeVisible();
   await expect(link).toHaveAttribute("href", "/recipes/");
 });
+
+test("should keep step timers on time", async ({ page }) => {
+  await page.clock.install();
+  await page.goto("/recipes/shoyu-ramen");
+
+  const timer = page.locator("step-timer").first();
+
+  await timer.getByRole("button").click();
+  // Jumps the clock while firing due timers only once, like a throttled tab.
+  await page.clock.fastForward("30:00");
+
+  await expect(timer.locator(".time-display")).toHaveText(
+    /^11:(30:00|29:5\d)$/
+  );
+
+  await page.clock.fastForward("12:00:00");
+  await page.reload();
+
+  await expect(timer).toHaveClass(/completed/);
+});
