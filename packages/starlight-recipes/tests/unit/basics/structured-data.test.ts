@@ -418,3 +418,20 @@ describe("getRecipeHead - aggregateRating mapping", () => {
     expect(payload.aggregateRating).toBeUndefined();
   });
 });
+
+describe("getRecipeHead - script content", () => {
+  test("escapes values that would close the script tag", async () => {
+    const getRecipeEntry = vi.mocked(
+      (await import("../../../libs/content")).getRecipeEntry
+    );
+    const description = "</script><img src=x onerror=alert(1)>";
+    getRecipeEntry.mockResolvedValueOnce({
+      entry: { id: "recipes/a", data: { title: "A", description } },
+    } as any);
+
+    const head = await getRecipeHead("recipes/a", undefined);
+
+    expect(head.content).not.toContain("<");
+    expect(JSON.parse(head.content ?? "{}").description).toBe(description);
+  });
+});

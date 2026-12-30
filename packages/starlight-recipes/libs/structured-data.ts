@@ -348,7 +348,11 @@ function mapAuthors(
 function getRecipeHeadConfig(
   recipeStructuredData: WithContext<Recipe | ItemList>
 ): HeadConfig {
-  const jsonLdString = JSON.stringify(recipeStructuredData);
+  // A raw `<` could close the surrounding script tag.
+  const jsonLdString = JSON.stringify(recipeStructuredData).replace(
+    /</g,
+    "\\u003c"
+  );
 
   return {
     tag: "script",
