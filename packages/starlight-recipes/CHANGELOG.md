@@ -1,5 +1,19 @@
 # starlight-recipes
 
+## 0.4.4
+
+### Patch Changes
+
+- [#74](https://github.com/trueberryless/starlight-recipes/pull/74) [`4fbc3ec`](https://github.com/trueberryless/starlight-recipes/commit/4fbc3ec9d8a4989cb800209ff48d718cee49f803) Thanks [@trueberryless](https://github.com/trueberryless)! - Fixes the structured data of category pages listing every recipe instead of only the recipes in the category.
+
+- [#74](https://github.com/trueberryless/starlight-recipes/pull/74) [`4fbc3ec`](https://github.com/trueberryless/starlight-recipes/commit/4fbc3ec9d8a4989cb800209ff48d718cee49f803) Thanks [@trueberryless](https://github.com/trueberryless)! - Fixes a security issue where recipe data containing `</script>`, for example a YouTube video description, could inject HTML into the page.
+
+- [#74](https://github.com/trueberryless/starlight-recipes/pull/74) [`4fbc3ec`](https://github.com/trueberryless/starlight-recipes/commit/4fbc3ec9d8a4989cb800209ff48d718cee49f803) Thanks [@trueberryless](https://github.com/trueberryless)! - Removes test files from the published package.
+
+- [#74](https://github.com/trueberryless/starlight-recipes/pull/74) [`4fbc3ec`](https://github.com/trueberryless/starlight-recipes/commit/4fbc3ec9d8a4989cb800209ff48d718cee49f803) Thanks [@trueberryless](https://github.com/trueberryless)! - Fixes cooking timers running slow in background tabs and on locked phones, and losing time when the page is reloaded.
+
+- [#74](https://github.com/trueberryless/starlight-recipes/pull/74) [`4fbc3ec`](https://github.com/trueberryless/starlight-recipes/commit/4fbc3ec9d8a4989cb800209ff48d718cee49f803) Thanks [@trueberryless](https://github.com/trueberryless)! - Fixes `astro dev` and `astro build` rewriting recipe files with YouTube video details. These details are now cached in Astro's cache directory, and video URLs in your frontmatter stay as they are.
+
 ## 0.4.3
 
 ### Patch Changes
