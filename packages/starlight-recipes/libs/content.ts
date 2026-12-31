@@ -2,6 +2,7 @@ import type { GetStaticPathsResult } from "astro";
 import { getCollection } from "astro:content";
 import config from "virtual:starlight-recipes/config";
 import context from "virtual:starlight-recipes/context";
+import videos from "virtual:starlight-recipes/videos";
 
 import type { Locale } from "./i18n";
 import { DefaultLocale, getLocales } from "./locales";
@@ -157,16 +158,34 @@ export async function getRecipeEntries(
 
   validateRecipeEntries(recipeEntries);
 
-  recipeEntries.sort((a, b) => {
+  const resolvedEntries = recipeEntries.map(resolveRecipeVideo);
+
+  resolvedEntries.sort((a, b) => {
     return (
       (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0) ||
       a.data.title.localeCompare(b.data.title, locale)
     );
   });
 
-  recipeEntriesPerLocale.set(locale, recipeEntries);
+  recipeEntriesPerLocale.set(locale, resolvedEntries);
 
-  return recipeEntries;
+  return resolvedEntries;
+}
+
+function resolveRecipeVideo(entry: StarlightRecipeEntry): StarlightRecipeEntry {
+  const url: unknown = entry.data.video;
+  if (typeof url !== "string") return entry;
+
+  const data = { ...entry.data };
+  const video = videos[url];
+
+  if (video) {
+    data.video = video;
+  } else {
+    delete data.video;
+  }
+
+  return { ...entry, data };
 }
 
 function getRecipesStaticPath(

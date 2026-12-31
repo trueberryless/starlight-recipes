@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 
 import type { StarlightRecipesConfig } from "./config";
 import { type StarlightRecipesI18nContext, getI18nContext } from "./i18n";
+import { readVideoCache } from "./video";
 
 export function vitePluginStarlightRecipes(
   config: StarlightRecipesConfig,
@@ -13,10 +14,14 @@ export function vitePluginStarlightRecipes(
   >,
   astroConfig: Pick<
     AstroConfig,
-    "base" | "root" | "site" | "srcDir" | "trailingSlash"
+    "base" | "cacheDir" | "root" | "site" | "srcDir" | "trailingSlash"
   >
 ): VitePlugin {
   const modules = {
+    // Read lazily: the cache is written after this plugin is created.
+    get "virtual:starlight-recipes/videos"() {
+      return `export default ${JSON.stringify(readVideoCache(astroConfig.cacheDir))};`;
+    },
     "virtual:starlight-recipes/config": `export default ${JSON.stringify(config)};`,
     "virtual:starlight-recipes/context": `export default ${JSON.stringify(getContext(starlightConfig, astroConfig))};`,
     "virtual:starlight-recipes/images": getImagesVirtualModule(

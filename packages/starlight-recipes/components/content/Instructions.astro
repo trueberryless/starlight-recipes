@@ -384,6 +384,7 @@ const instructionsTitle = Astro.locals.t(
     private durationMinutes: number;
     private remainingSeconds: number;
     private interval: number | null = null;
+    private endsAt: number = 0;
     private isRunning: boolean = false;
     private storageKey: string;
     private recipeId: string;
@@ -460,12 +461,17 @@ const instructionsTitle = Astro.locals.t(
           const running = Boolean(state?.running);
           if (!Number.isFinite(remaining))
             throw new Error("Invalid timer state");
-          this.remainingSeconds = remaining;
+          const endsAt = running
+            ? Number(state?.endsAt) || undefined
+            : undefined;
+          this.remainingSeconds = endsAt
+            ? this.getSecondsUntil(endsAt)
+            : remaining;
           if (this.remainingSeconds <= 0) {
             this.setVisualsFinished();
           } else {
             this.updateDisplay();
-            if (running) this.start();
+            if (running) this.start(endsAt);
           }
         } catch {
           localStorage.removeItem(this.storageKey);
@@ -477,6 +483,7 @@ const instructionsTitle = Astro.locals.t(
       const state = {
         remaining: this.remainingSeconds,
         running: this.isRunning,
+        endsAt: this.isRunning ? this.endsAt : undefined,
       };
       localStorage.setItem(this.storageKey, JSON.stringify(state));
     }
@@ -506,7 +513,8 @@ const instructionsTitle = Astro.locals.t(
         return;
       }
       if (this.isRunning) {
-        this.pause();
+        this.tick();
+        if (this.isRunning) this.pause();
       } else {
         this.start();
       }
@@ -518,11 +526,12 @@ const instructionsTitle = Astro.locals.t(
       this.dispatchUpdate(false);
     }
 
-    start() {
+    start(endsAt?: number) {
       if (this.remainingSeconds <= 0) {
         this.remainingSeconds = this.durationMinutes * 60;
       }
       this.isRunning = true;
+      this.endsAt = endsAt ?? Date.now() + this.remainingSeconds * 1000;
       this.classList.add("running");
       this.button?.classList.add("active");
       this.updateDisplay();
@@ -530,12 +539,19 @@ const instructionsTitle = Astro.locals.t(
       this.dispatchUpdate(true);
 
       if (this.interval) clearInterval(this.interval);
-      this.interval = window.setInterval(() => {
-        this.remainingSeconds--;
-        this.updateDisplay();
-        this.saveState();
-        if (this.remainingSeconds <= 0) this.finish();
-      }, 1000);
+      this.interval = window.setInterval(() => this.tick(), 1000);
+    }
+
+    // Browsers throttle timers in background tabs, so the time left is derived from the end time.
+    tick() {
+      this.remainingSeconds = this.getSecondsUntil(this.endsAt);
+      this.updateDisplay();
+      this.saveState();
+      if (this.remainingSeconds <= 0) this.finish();
+    }
+
+    getSecondsUntil(timestamp: number) {
+      return Math.max(0, Math.round((timestamp - Date.now()) / 1000));
     }
 
     pause() {

@@ -53,6 +53,7 @@ export default function starlightRecipes(
 
         const preprocessVideos = () =>
           preprocessVideosWithLogger(logger, {
+            cacheDir: astroConfig.cacheDir,
             srcDir: fileURLToPath(astroConfig.srcDir),
             prefix: config.prefix,
             locales: resolveLocales(getI18nContext(starlightConfig)),

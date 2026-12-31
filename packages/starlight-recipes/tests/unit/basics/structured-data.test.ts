@@ -4,6 +4,7 @@ import {
   type HeadConfig,
   getHead,
   getRecipeHead,
+  getRecipesHead,
 } from "../../../libs/structured-data";
 
 vi.mock("astro:assets", () => ({
@@ -96,6 +97,20 @@ vi.mock("../../../libs/cuisines", () => ({
   }),
 }));
 
+vi.mock("../../../libs/categories", () => ({
+  getAllCategories: vi.fn().mockResolvedValue(
+    new Map([
+      [
+        "dessert",
+        {
+          label: "Dessert",
+          entries: [{ id: "recipes/b", data: { title: "Dessert B" } }],
+        },
+      ],
+    ])
+  ),
+}));
+
 vi.mock("../../../libs/content", () => ({
   getRecipeEntries: vi.fn().mockResolvedValue([
     {
@@ -136,6 +151,8 @@ vi.mock("../../../libs/page", () => ({
     slug === `recipes/authors/${author}`,
   isRecipeCuisinePage: (slug: string, cuisine: string) =>
     slug === `recipes/cuisine/${cuisine}`,
+  isRecipeCategoryPage: (slug: string, category: string) =>
+    slug === `recipes/category/${category}`,
 }));
 
 describe("getRecipeHead", () => {
@@ -308,6 +325,18 @@ describe("getHead", () => {
   });
 });
 
+describe("getRecipesHead", () => {
+  test("only lists the recipes of the category", async () => {
+    const head = await getRecipesHead("recipes/category/dessert", undefined);
+    const payload = JSON.parse(head.content ?? "{}");
+
+    expect(payload.name).toContain("Recipes in category Dessert");
+    expect(payload.itemListElement.map((item: any) => item.name)).toEqual([
+      "Dessert B",
+    ]);
+  });
+});
+
 describe("getRecipeHead - recipeYield mapping", () => {
   let getRecipeEntry: any;
 
@@ -416,5 +445,22 @@ describe("getRecipeHead - aggregateRating mapping", () => {
     const payload = JSON.parse(head.content ?? "{}");
 
     expect(payload.aggregateRating).toBeUndefined();
+  });
+});
+
+describe("getRecipeHead - script content", () => {
+  test("escapes values that would close the script tag", async () => {
+    const getRecipeEntry = vi.mocked(
+      (await import("../../../libs/content")).getRecipeEntry
+    );
+    const description = "</script><img src=x onerror=alert(1)>";
+    getRecipeEntry.mockResolvedValueOnce({
+      entry: { id: "recipes/a", data: { title: "A", description } },
+    } as any);
+
+    const head = await getRecipeHead("recipes/a", undefined);
+
+    expect(head.content).not.toContain("<");
+    expect(JSON.parse(head.content ?? "{}").description).toBe(description);
   });
 });

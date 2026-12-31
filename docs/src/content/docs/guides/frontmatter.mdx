@@ -381,7 +381,7 @@ video: https://youtube.com/shorts/jYf3nheLZfE
 
 When you start `astro dev` or run `astro build`, this YouTube URL is resolved once into the full metadata needed to render the video on the recipe page and to generate the [Structured Data for the video](/guides/structured-data#video).
 
-In practice, you normally only set `video` to a plain YouTube URL string as shown above. The following object shows the shape of the resolved data that the plugin produces; you do not need to copy or maintain this manually. The actual values (title, thumbnails, interaction count, etc.) will depend on your video and may change over time:
+The plugin stores the resolved data in Astro's [cache directory](https://docs.astro.build/en/reference/configuration-reference/#cachedir) and does not change your recipe files. The following object shows the shape of this data; you do not need to copy or maintain this manually. The actual values (title, thumbnails, interaction count, etc.) will depend on your video and may change over time:
 
 ```md
 ---
@@ -404,7 +404,8 @@ How video URL resolution works:
 
 - Resolution runs once when `astro dev` starts or `astro build` runs, not on every hot reload.
 - Only YouTube URLs are supported.
-- Metadata is fetched from YouTube at resolution time and is not kept continuously in sync with later changes on YouTube. To pick up updated metadata from YouTube, replace all metadata with the URL again, and run `astro dev` or `astro build`.
+- Metadata is fetched from YouTube at resolution time and is not kept continuously in sync with later changes on YouTube. To pick up updated metadata from YouTube, delete the `starlight-recipes` folder in the cache directory (`node_modules/.astro/` by default) and run `astro dev` or `astro build` again.
+- If your frontmatter already contains the full object, it is used as is. Replace it with the URL to let the plugin fetch it.
 :::
 
 ## Starlight's frontmatter fields

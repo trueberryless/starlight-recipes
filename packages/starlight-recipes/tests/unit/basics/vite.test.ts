@@ -5,6 +5,7 @@ import { getContext, getImagesVirtualModule } from "../../../libs/vite";
 
 const astroConfig = {
   base: "/test",
+  cacheDir: new URL("file:///project/node_modules/.astro/"),
   root: new URL("file:///project/"),
   site: "https://example.com",
   srcDir: new URL("file:///project/src/"),

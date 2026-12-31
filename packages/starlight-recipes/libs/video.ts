@@ -1,6 +1,7 @@
 import { Ytdl } from "@distube/ytdl-core";
 import matter from "gray-matter";
-import { readFile, readdir, stat, writeFile } from "node:fs/promises";
+import { readFileSync } from "node:fs";
+import { mkdir, readFile, readdir, stat, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
 import {
@@ -57,110 +58,27 @@ export async function fetchYouTubeVideoMetadata(
   }
 }
 
-export function rewriteVideoFieldInFrontmatter(
-  raw: string,
-  video: StarlightRecipesVideoProcessed
-): string {
-  const parsed = matter(raw);
-  const data = parsed.data ?? {};
-
-  if (!Object.prototype.hasOwnProperty.call(data, "video")) {
-    return raw;
-  }
-
-  const frontmatterRegex = /^---\s*\r?\n([\s\S]*?)\r?\n(---|\.\.\.)\s*\r?\n?/;
-  const fmMatch = raw.match(frontmatterRegex);
-  if (!fmMatch) {
-    return raw;
-  }
-
-  const fmBody = fmMatch[1] ?? "";
-  const closingDelimiter = fmMatch[2] ?? "---";
-
-  const videoLineRegex = /^(?<indent>\s*)video\s*:.*(?:\r?\n\k<indent>  .+)*/m;
-  const match = fmBody.match(videoLineRegex);
-  if (!match || !match.groups) {
-    return raw;
-  }
-
-  const indent = match.groups.indent ?? "";
-
-  const lines: string[] = [
-    `${indent}video:`,
-    `${indent}  url: ${JSON.stringify(video.url)}`,
-    `${indent}  name: ${JSON.stringify(video.name)}`,
-    `${indent}  thumbnailUrl:`,
-    ...video.thumbnailUrl.map(
-      (thumb) => `${indent}    - ${JSON.stringify(thumb)}`
-    ),
-    `${indent}  uploadDate: ${JSON.stringify(video.uploadDate)}`,
-  ];
-
-  if (video.description) {
-    lines.push(`${indent}  description: ${JSON.stringify(video.description)}`);
-  }
-  if (video.duration) {
-    lines.push(`${indent}  duration: ${JSON.stringify(video.duration)}`);
-  }
-  if (video.embedUrl) {
-    lines.push(`${indent}  embedUrl: ${JSON.stringify(video.embedUrl)}`);
-  }
-  if (typeof video.userInteractionCount === "number") {
-    lines.push(
-      `${indent}  userInteractionCount: ${video.userInteractionCount}`
-    );
-  }
-
-  const newFmBody = fmBody.replace(videoLineRegex, lines.join("\n"));
-  const newMatter = `---\n${newFmBody}\n${closingDelimiter}\n`;
-
-  const updated = raw.replace(frontmatterRegex, newMatter);
-  return updated;
+export function getVideoCacheUrl(cacheDir: URL): URL {
+  return new URL("starlight-recipes/videos.json", cacheDir);
 }
 
-export async function normalizeVideoInFile(filePath: string): Promise<void> {
-  const buffer = await readFile(filePath);
-  const raw = buffer.toString("utf-8");
-  const parsed = matter(raw);
-
-  const current = parsed.data.video as
-    | string
-    | StarlightRecipesVideoProcessed
-    | undefined;
-
-  if (!current) {
-    return;
+export function readVideoCache(cacheDir: URL): VideoCache {
+  try {
+    return JSON.parse(readFileSync(getVideoCacheUrl(cacheDir), "utf-8"));
+  } catch {
+    return {};
   }
-
-  if (typeof current === "object" && current !== null) {
-    try {
-      videoMetadataSchema.parse(current);
-      return;
-    } catch {}
-  }
-
-  const url = typeof current === "string" ? current : current.url;
-  if (!url) return;
-
-  const processed = await fetchYouTubeVideoMetadata(url);
-  if (!processed) {
-    return;
-  }
-
-  const updated = rewriteVideoFieldInFrontmatter(raw, processed);
-  if (updated === raw) {
-    return;
-  }
-
-  await writeFile(filePath, updated, "utf-8");
 }
 
 export async function preprocessRecipeVideos(options: {
+  cacheDir: URL;
   srcDir: string;
   prefix: string;
   locales: Locale[];
 }): Promise<void> {
   const baseDocsDir = join(options.srcDir, "content", "docs");
+  const cache = readVideoCache(options.cacheDir);
+  const urls = new Set<string>();
 
   for (const locale of options.locales) {
     const docsDir = locale
@@ -178,14 +96,34 @@ export async function preprocessRecipeVideos(options: {
       continue;
     }
 
-    const files = await collectMarkdownFiles(docsDir);
-
-    const CONCURRENCY = 5;
-    for (let i = 0; i < files.length; i += CONCURRENCY) {
-      const batch = files.slice(i, i + CONCURRENCY);
-      await Promise.all(batch.map(normalizeVideoInFile));
+    for (const file of await collectMarkdownFiles(docsDir)) {
+      const videoUrl = await getVideoUrl(file);
+      if (videoUrl && !Object.hasOwn(cache, videoUrl)) urls.add(videoUrl);
     }
   }
+
+  if (urls.size === 0) return;
+
+  const pendingUrls = [...urls];
+  const CONCURRENCY = 5;
+  for (let i = 0; i < pendingUrls.length; i += CONCURRENCY) {
+    const batch = pendingUrls.slice(i, i + CONCURRENCY);
+    await Promise.all(
+      batch.map(async (url) => {
+        const video = await fetchYouTubeVideoMetadata(url);
+        if (video) cache[url] = video;
+      })
+    );
+  }
+
+  const cacheUrl = getVideoCacheUrl(options.cacheDir);
+  await mkdir(new URL("./", cacheUrl), { recursive: true });
+  await writeFile(cacheUrl, JSON.stringify(cache, null, 2), "utf-8");
+}
+
+async function getVideoUrl(filePath: string): Promise<string | undefined> {
+  const { data } = matter(await readFile(filePath, "utf-8"));
+  return typeof data.video === "string" ? data.video : undefined;
 }
 
 async function collectMarkdownFiles(dir: string): Promise<string[]> {
@@ -206,3 +144,5 @@ async function collectMarkdownFiles(dir: string): Promise<string[]> {
 
   return result;
 }
+
+export type VideoCache = Record<string, StarlightRecipesVideoProcessed>;
